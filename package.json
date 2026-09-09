@@ -1,0 +1,13 @@
+{
+  "name": "aws-hello-node",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The subject of Anas Web Services' build and deploy drills.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
