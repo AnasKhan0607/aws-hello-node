@@ -12,6 +12,14 @@
 // No dependencies, on purpose. A drill that runs repeatedly should not spend
 // its time on an npm install, and this one exercises the Node provider's
 // detection and start command without them.
+//
+// 2026-10-08, issue #261: this commit exists to give `testuser` a SECOND
+// distinct sha. Both of that tenant's apps — `hello` and `api` — track this
+// repository, so one push rebuilds both and each ends up with two real
+// versions in its rollout history. Until that is true nothing can be rolled
+// back at all: #246's recurse/prune window recreated both Deployments and took
+// their ReplicaSet history with them, which is the precondition
+// bootstrap/99c-writepath/drill-writepath.sh refuses on.
 
 const http = require('node:http');
 const fs = require('node:fs');
